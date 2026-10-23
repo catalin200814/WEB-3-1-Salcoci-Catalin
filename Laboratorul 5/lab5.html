@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista studenților</title>
+  <link rel="stylesheet" href="lab5.css">
+</head>
+<body>
+  <h1>Lista studenților</h1>
+
+  <form id="studentForm">
+    <input type="text" id="name" placeholder="Nume">
+    <input type="text" id="group" placeholder="Grupa">
+    <input type="text" id="age" placeholder="Vârsta">
+    <input type="text" id="specialty" placeholder="Specialitatea">
+    <input type="text" id="avatar" placeholder="URL avatar (opțional)">
+    <button type="submit">Adaugă</button>
+  </form>
+  <p id="error"></p>
+
+  <div class="controls">
+    <div>
+      justify-content:
+      <button data-prop="justifyContent" data-value="flex-start">flex-start</button>
+      <button data-prop="justifyContent" data-value="center">center</button>
+      <button data-prop="justifyContent" data-value="flex-end">flex-end</button>
+      <button data-prop="justifyContent" data-value="space-between">space-between</button>
+      <button data-prop="justifyContent" data-value="space-around">space-around</button>
+      <button data-prop="justifyContent" data-value="space-evenly">space-evenly</button>
+    </div>
+    <div>
+      align-items:
+      <button data-prop="alignItems" data-value="stretch">stretch</button>
+      <button data-prop="alignItems" data-value="flex-start">flex-start</button>
+      <button data-prop="alignItems" data-value="center">center</button>
+      <button data-prop="alignItems" data-value="flex-end">flex-end</button>
+    </div>
+    <div>
+      flex-wrap:
+      <button data-prop="flexWrap" data-value="wrap">wrap</button>
+      <button data-prop="flexWrap" data-value="nowrap">nowrap</button>
+    </div>
+    <div>
+      gap: <input type="range" id="gap" min="0" max="60" value="15">
+      <span id="gapValue">15</span>px
+    </div>
+  </div>
+
+  <h3>Număr studenți: <span id="count">0</span></h3>
+
+  <div id="list"></div>
+
+  <script src="lab5.js"></script>
+</body>
+</html>
