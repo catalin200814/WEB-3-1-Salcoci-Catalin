@@ -1,128 +1,128 @@
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catalog Studenți</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
-          rel="stylesheet" 
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
-          crossorigin="anonymous">
     <link rel="stylesheet" href="lab6.css">
 </head>
 <body>
 
-    <div class="app-wrapper">
-        <aside class="sidebar">
-            <div class="brand-box">
-                <div class="brand-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
-                        <path d="M4 4H3v1h2V2h1v20H5v-1H4v2h18V1H4zm3-2h14v20H7zM5 20H3v-1h1v-1h1zm0-6H3v-1h1v-1h1zm0-6H3V7h1V6h1zm0 
-                        3H3v-1h1V9h1zm0 6H3v-1h1v-1h1zm10.5-5h-3A3.504 3.504 0 0 0 9 15.5V18h10v-2.5a3.504 3.504 0 0 0-3.5-3.5zm2.5 
-                        5h-8v-1.5a2.503 2.503 0 0 1 2.5-2.5h3a2.503 2.503 0 0 1 2.5 2.5zm-4-6a3 3 0 1 0-3-3 3.003 3.003 0 0 0 3 
-                        3zm0-5a2 2 0 1 1-2 2 2.002 2.002 0 0 1 2-2z"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="brand-title">Catalog</h1>
-                    <span class="brand-subtitle">Gestiune Academică</span>
-                </div>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-mortarboard-fill me-2"></i>
+                StudentHub
+            </a>
+            <span class="navbar-text text-white">
+                Gestiune studenți
+            </span>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Catalog studenți</h2>
+                <p class="text-muted mb-0">Gestionează informațiile studenților</p>
             </div>
 
-            <nav class="sidebar-nav">
-                <a href="#" class="nav-item active">
-                    <i class="bi bi-grid-1x2-fill"></i>
-                    <span>Panou Principal</span>
-                </a>
-                <a href="#offcanvasAddStudent" class="nav-item" data-bs-toggle="modal" data-bs-target="#offcanvasAddStudent">
-                    <i class="bi bi-person-plus-fill"></i>
-                    <span>Student Nou</span>
-                </a>
-            </nav>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#offcanvasAddStudent">
+                <i class="bi bi-plus-lg me-2"></i>
+                Adaugă student
+            </button>
+        </div>
 
-            <div class="sidebar-footer">
-                <div class="info-card">
-                    <i class="bi bi-shield-check"></i>
-                    <p>Datele sunt sincronizate local în timp real.</p>
+        <div class="stats-box mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="stats-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+                <div>
+                    <p class="text-muted mb-0">Total studenți</p>
+                    <h3 class="fw-bold mb-0" id="studentCount">0</h3>
                 </div>
             </div>
-        </aside>
+        </div>
 
-        <main class="main-panel">
-            <header class="topbar">
-                <div>
-                    <h2 class="page-heading">Evidența Studenților</h2>
-                    <p class="page-subheading">Administrează lista, grupele și datele de contact</p>
-                </div>
+        <div class="content-card">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h5 class="fw-bold mb-0">Lista studenților</h5>
+                <i class="bi bi-grid text-primary fs-4"></i>
+            </div>
 
-                <button class="btn btn-primary btn-add-main" data-bs-toggle="modal" data-bs-target="#offcanvasAddStudent">
-                    <i class="bi bi-plus-lg me-2"></i> Adaugă Student
-                </button>
-            </header>
+            <div class="content"></div>
+        </div>
 
-            <section class="content-card">
-                <div class="content"></div>
-            </section>
-        </main>
-    </div>
+    </main>
 
-    <div class="modal fade" id="offcanvasAddStudent" tabindex="-1" aria-labelledby="offcanvasAddStudentLabel" aria-hidden="true">
+    <!-- MODAL ADAUGARE -->
+    <div class="modal fade" id="offcanvasAddStudent" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content custom-modal">
+
                 <div class="modal-header">
                     <div>
-                        <h5 class="modal-title" id="offcanvasAddStudentLabel">Adaugă un student</h5>
-                        <small class="text-muted">Completează toate câmpurile obligatorii</small>
+                        <h5 class="modal-title fw-bold">Adaugă student</h5>
+                        <small class="text-muted">Completează informațiile studentului</small>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
+
                 <div class="modal-body">
-                    <form class="offcanvas-form">
+                    <form class="offcanvas-form" id="addForm">
                         <div class="row g-3">
+
                             <div class="col-md-6">
-                                <label for="firstname" class="form-label">Prenume:</label>
+                                <label class="form-label" for="firstname">Prenume</label>
                                 <div id="firstnameDiv">
-                                    <input class="form-control" id="firstname" placeholder="e.g. Mario">
+                                    <input class="form-control" id="firstname" placeholder="Prenume">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-md-6">
-                                <label for="lastname" class="form-label">Nume:</label>
+                                <label class="form-label" for="lastname">Nume</label>
                                 <div id="lastnameDiv">
-                                    <input class="form-control" id="lastname" placeholder="e.g. Benieto">
+                                    <input class="form-control" id="lastname" placeholder="Nume">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-md-5">
-                                <label for="age" class="form-label">Vârsta:</label>
+                                <label class="form-label" for="age">Vârsta</label>
                                 <div id="ageDiv">
-                                    <input type="number" class="form-control" id="age" placeholder="e.g. 18">
+                                    <input type="number" class="form-control" id="age" placeholder="18">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-md-7">
-                                <label for="class" class="form-label">Clasa:</label>
+                                <label class="form-label" for="class">Grupa</label>
                                 <div id="classDiv">
-                                    <input class="form-control" id="class" placeholder="e.g. RTC-261">
+                                    <input class="form-control" id="class" placeholder="RTC-261">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-12">
-                                <label for="email" class="form-label">Email-ul:</label>
+                                <label class="form-label" for="email">Email</label>
                                 <div id="emailDiv">
-                                    <div class="input-group">
-                                        <input type="email" class="form-control" id="email" placeholder="e.g. mario@example.com">
-                                        <span class="input-group-text">@</span>
-                                    </div>
+                                    <input type="email" class="form-control" id="email" placeholder="student@example.com">
                                     <p></p>
                                 </div>
                             </div>
+
                         </div>
 
                         <div class="modal-footer-custom mt-4">
-                            <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Anulează</button>
-                            <button type="submit" class="btn btn-secondary" id="studentSubmit">Salvează Studentul</button>
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Anulează</button>
+                            <button type="submit" class="btn btn-primary" id="studentSubmit">Salvează</button>
                         </div>
                     </form>
                 </div>
@@ -130,62 +130,68 @@
         </div>
     </div>
 
-    <div class="modal fade" id="offcanvasEditStudent" tabindex="-1" aria-labelledby="offcanvasEditStudentLabel" aria-hidden="true">
+    <!-- MODAL EDITARE -->
+    <div class="modal fade" id="offcanvasEditStudent" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content custom-modal">
+
                 <div class="modal-header">
                     <div>
-                        <h5 class="modal-title" id="offcanvasEditStudentLabel">Editează datele studentului</h5>
-                        <small class="text-muted">Actualizează informațiile selectate</small>
+                        <h5 class="modal-title fw-bold">Editează student</h5>
+                        <small class="text-muted">Modifică informațiile studentului</small>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
+
                 <div class="modal-body">
-                    <form class="offcanvas-form">
+                    <form class="offcanvas-form" id="editForm">
                         <div class="row g-3">
+
                             <div class="col-md-6">
-                                <label for="firstnameEdit" class="form-label">Prenume:</label>
+                                <label class="form-label" for="firstnameEdit">Prenume</label>
                                 <div id="firstnameEditDiv">
-                                    <input class="form-control" id="firstnameEdit" placeholder="e.g. Mario">
+                                    <input class="form-control" id="firstnameEdit">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-md-6">
-                                <label for="lastnameEdit" class="form-label">Nume:</label>
+                                <label class="form-label" for="lastnameEdit">Nume</label>
                                 <div id="lastnameEditDiv">
-                                    <input class="form-control" id="lastnameEdit" placeholder="e.g. Benieto">
+                                    <input class="form-control" id="lastnameEdit">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-md-5">
-                                <label for="ageEdit" class="form-label">Vârsta:</label>
+                                <label class="form-label" for="ageEdit">Vârsta</label>
                                 <div id="ageEditDiv">
-                                    <input type="number" class="form-control" id="ageEdit" placeholder="e.g. 18">
+                                    <input type="number" class="form-control" id="ageEdit">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-md-7">
-                                <label for="classEdit" class="form-label">Clasa:</label>
+                                <label class="form-label" for="classEdit">Grupa</label>
                                 <div id="classEditDiv">
-                                    <input class="form-control" id="classEdit" placeholder="e.g. RTC-261">
+                                    <input class="form-control" id="classEdit">
                                     <p></p>
                                 </div>
                             </div>
+
                             <div class="col-12">
-                                <label for="emailEdit" class="form-label">Email-ul:</label>
+                                <label class="form-label" for="emailEdit">Email</label>
                                 <div id="emailEditDiv">
-                                    <div class="input-group">
-                                        <input type="email" class="form-control" id="emailEdit" placeholder="e.g. mario@example.com">
-                                        <span class="input-group-text">@</span>
-                                    </div>
+                                    <input type="email" class="form-control" id="emailEdit">
                                     <p></p>
                                 </div>
                             </div>
+
                         </div>
 
                         <div class="modal-footer-custom mt-4">
-                            <button type="button" class="btn btn-cancel" data-bs-dismiss="modal">Anulează</button>
-                            <button type="submit" class="btn btn-secondary" id="studentEdit">Actualizează</button>
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Anulează</button>
+                            <button type="submit" class="btn btn-primary" id="studentEdit">Actualizează</button>
                         </div>
                     </form>
                 </div>
@@ -193,9 +199,8 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
-            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
-            crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lab6.js"></script>
+
 </body>
 </html>

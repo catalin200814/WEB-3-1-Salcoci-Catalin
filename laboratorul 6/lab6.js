@@ -1,4 +1,6 @@
+
 let students = JSON.parse(localStorage.getItem("students")) || [];
+
 const content = document.getElementsByClassName("content")[0];
 
 function valid(email) {
@@ -6,11 +8,13 @@ function valid(email) {
     return pattern.test(email);
 }
 
-function addStudent(e){
-    if(e) e.preventDefault();
+// ADAUGARE STUDENT
 
-    const lastname = document.getElementById("lastname");
+function addStudent(e) {
+    e.preventDefault();
+
     const firstname = document.getElementById("firstname");
+    const lastname = document.getElementById("lastname");
     const age = document.getElementById("age");
     const clas = document.getElementById("class");
     const email = document.getElementById("email");
@@ -19,44 +23,51 @@ function addStudent(e){
     const lname = lastname.value.trim();
     const clasC = clas.value.trim();
 
-    if(fname === "") EmptyError("firstname");
-    if(lname === "") EmptyError("lastname");
+    if (fname === "") EmptyError("firstname");
+    if (lname === "") EmptyError("lastname");
 
-    if(age.value === "") EmptyError("age");
-        else if(age.value < 15 || age.value > 99) InvalidAgeError("age");
+    if (age.value === "") EmptyError("age");
+    else if (age.value < 15 || age.value > 99) InvalidAgeError("age");
 
-    if(clasC === "") EmptyError("class");
+    if (clasC === "") EmptyError("class");
 
-    if(email.value === "") EmptyError("email");
-        else if(!valid(email.value)) InvalidEmailError("email");
+    if (email.value === "") EmptyError("email");
+    else if (!valid(email.value)) InvalidEmailError("email");
 
-    if(fname !== "" && lname !== "" && 
-        age.value !== "" && clasC !== "" && 
-        age.value >= 15 && age.value <= 99 &&
-        email.value !== "" && valid(email.value)){
+    if (
+        fname !== "" &&
+        lname !== "" &&
+        age.value !== "" &&
+        age.value >= 15 &&
+        age.value <= 99 &&
+        clasC !== "" &&
+        email.value !== "" &&
+        valid(email.value)
+    ) {
         let student = {
-            firstname: firstname.value,
-            lastname: lastname.value,
+            firstname: fname,
+            lastname: lname,
             age: age.value,
-            class: clas.value,
+            class: clasC,
             email: email.value,
             date: Date.now()
-        }
+        };
+
         students.push(student);
+
         localStorage.setItem("students", JSON.stringify(students));
+
         loadOnScreen();
 
-        lastname.value = "";
-        firstname.value = "";
-        age.value = "";
-        email.value = "";
-        clas.value = "";
+        document.getElementById("addForm").reset();
 
-        const offcanvasEl = document.getElementById("offcanvasAddStudent");
-        const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
-        if (offcanvasInstance) offcanvasInstance.hide();
+        bootstrap.Modal.getInstance(
+            document.getElementById("offcanvasAddStudent")
+        ).hide();
     }
 }
+
+// EDITARE STUDENT
 
 let currentEditId = null;
 
@@ -72,12 +83,15 @@ function openEditModal(student) {
     document.getElementById("emailEdit").value = student.email;
 }
 
-function editStudent(e){
-    if(e) e.preventDefault();
-    const found = students.find((student) => student.date === currentEditId);
+function editStudent(e) {
+    e.preventDefault();
 
-    const lastname = document.getElementById("lastnameEdit");
+    const found = students.find(student => student.date === currentEditId);
+
+    if (!found) return;
+
     const firstname = document.getElementById("firstnameEdit");
+    const lastname = document.getElementById("lastnameEdit");
     const age = document.getElementById("ageEdit");
     const clas = document.getElementById("classEdit");
     const email = document.getElementById("emailEdit");
@@ -86,168 +100,208 @@ function editStudent(e){
     const lname = lastname.value.trim();
     const clasC = clas.value.trim();
 
-    if(fname === "") EmptyError("firstnameEdit");
-    if(lname === "") EmptyError("lastnameEdit");
+    if (fname === "") EmptyError("firstnameEdit");
+    if (lname === "") EmptyError("lastnameEdit");
 
-    if(age.value === "") EmptyError("ageEdit");
-        else if(age.value < 15 || age.value > 99) InvalidAgeError("ageEdit");
+    if (age.value === "") EmptyError("ageEdit");
+    else if (age.value < 15 || age.value > 99) InvalidAgeError("ageEdit");
 
-    if(clasC === "") EmptyError("classEdit");
+    if (clasC === "") EmptyError("classEdit");
 
-    if(email.value === "") EmptyError("emailEdit");
-        else if(!valid(email.value)) InvalidEmailError("emailEdit");
+    if (email.value === "") EmptyError("emailEdit");
+    else if (!valid(email.value)) InvalidEmailError("emailEdit");
 
-    if(fname !== "" && lname !== "" && 
-        age.value !== "" && clasC !== "" && 
-        age.value >= 15 && age.value <= 99 &&
-        email.value !== "" && valid(email.value)){
-        
-        found.firstname = firstname.value;
-        found.lastname = lastname.value;
+    if (
+        fname !== "" &&
+        lname !== "" &&
+        age.value !== "" &&
+        age.value >= 15 &&
+        age.value <= 99 &&
+        clasC !== "" &&
+        email.value !== "" &&
+        valid(email.value)
+    ) {
+        found.firstname = fname;
+        found.lastname = lname;
         found.age = age.value;
-        found.class = clas.value;
+        found.class = clasC;
         found.email = email.value;
 
         localStorage.setItem("students", JSON.stringify(students));
+
         loadOnScreen();
 
-        lastname.value = "";
-        firstname.value = "";
-        age.value = "";
-        email.value = "";
-        clas.value = "";
+        document.getElementById("editForm").reset();
 
-        const offcanvasEl = document.getElementById("offcanvasEditStudent");
-        const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
-        if (offcanvasInstance) offcanvasInstance.hide();
+        bootstrap.Modal.getInstance(
+            document.getElementById("offcanvasEditStudent")
+        ).hide();
     }
 }
 
-["firstname", "lastname", "age", "class", "email", 
- "firstnameEdit", "lastnameEdit", "ageEdit", "classEdit", "emailEdit"].forEach(id => {
+// EVENT LISTENERS
+
+document.getElementById("addForm").addEventListener("submit", addStudent);
+
+document.getElementById("editForm").addEventListener("submit", editStudent);
+
+[
+    "firstname", "lastname", "age", "class", "email",
+    "firstnameEdit", "lastnameEdit", "ageEdit", "classEdit", "emailEdit"
+].forEach(id => {
     document.getElementById(id).addEventListener("input", () => ClearError(id));
 });
 
-const stdSub = document.getElementById("studentSubmit");
-stdSub.addEventListener("click", addStudent);
+// STERGERE STUDENT
 
-const stdEdit = document.getElementById("studentEdit");
-stdEdit.addEventListener("click", editStudent);
+function deleteStudent(id) {
+    students = students.filter(student => student.date !== id);
 
-function deleteStudent(e){
-    students = students.filter(student => student.date !== e);
     localStorage.setItem("students", JSON.stringify(students));
+
     loadOnScreen();
 }
 
-function addStudentOnPage(e){
-    const section = document.createElement("section");
-    section.className = "card";
-    section.setAttribute("style", "max-width: 320px");
+// AFISARE STUDENTI
 
-    const div = document.createElement("div");
-    div.className = "card-body";
+function addStudentOnPage(e) {
+    const section = document.createElement("div");
+    section.className = "student-card";
 
-    const p1 = document.createElement("p");
-    p1.className = "card-student-name h4 fw-bold"
-    p1.innerText = e.lastname + " " + e.firstname;
+    const icon = document.createElement("div");
+    icon.className = "student-icon";
+    icon.innerHTML = '<i class="bi bi-person-fill"></i>';
 
-    const p2 = document.createElement("p");
-    p2.className = "card-class"
-    p2.innerText = "Grupa: " + e.class;
+    const name = document.createElement("h5");
+    name.className = "card-student-name";
+    name.innerText = e.lastname + " " + e.firstname;
 
-    const p3 = document.createElement("p");
-    p3.className = "card-age fw-light"
-    p3.innerText = "Varsta: " + e.age;
+    const group = document.createElement("p");
+    group.className = "student-info";
+    group.innerHTML = '<i class="bi bi-people"></i>';
+    group.append("Grupa: " + e.class);
 
-    const p4 = document.createElement("p");
-    p4.className = "card-email fst-italic fw-light"
-    p4.innerText = "Email: " + e.email;
+    const age = document.createElement("p");
+    age.className = "student-info";
+    age.innerHTML = '<i class="bi bi-calendar"></i>';
+    age.append("Vârsta: " + e.age);
+
+    const email = document.createElement("p");
+    email.className = "student-info";
+    email.innerHTML = '<i class="bi bi-envelope"></i>';
+    email.append(" " + e.email);
+
+    const actions = document.createElement("div");
+    actions.className = "student-actions";
 
     const btnEdit = document.createElement("button");
-    btnEdit.className = "btn btn-secondary col-12 my-1";
-    btnEdit.setAttribute("data-bs-toggle", "offcanvas");
-    btnEdit.setAttribute("href", "#offcanvasEditStudent");
-    btnEdit.setAttribute("role", "button");
-    btnEdit.setAttribute("aria-controls", "offcanvasEditStudent");
+    btnEdit.className = "btn btn-edit";
+    btnEdit.innerHTML = '<i class="bi bi-pencil-square"></i> Editează';
+
+    btnEdit.setAttribute("data-bs-toggle", "modal");
+    btnEdit.setAttribute("data-bs-target", "#offcanvasEditStudent");
+
     btnEdit.addEventListener("click", () => openEditModal(e));
-    btnEdit.innerHTML = '<i class="bi bi-pencil-square"></i>';
 
-    const btn = document.createElement("button");
-    btn.className = "btn btn-danger col-12";
-    btn.innerHTML = '<i class="bi bi-x-square"></i>';
-    btn.addEventListener("click", () => deleteStudent(e.date));
+    const btnDelete = document.createElement("button");
+    btnDelete.className = "btn btn-delete";
+    btnDelete.innerHTML = '<i class="bi bi-trash"></i> Șterge';
 
-    div.appendChild(p1);
-    div.appendChild(p2);
-    div.appendChild(p3);
-    div.appendChild(p4);
-    div.appendChild(btnEdit);
-    div.appendChild(btn);
-    section.appendChild(div);
+    btnDelete.addEventListener("click", () => deleteStudent(e.date));
+
+    actions.appendChild(btnEdit);
+    actions.appendChild(btnDelete);
+
+    section.appendChild(icon);
+    section.appendChild(name);
+    section.appendChild(group);
+    section.appendChild(age);
+    section.appendChild(email);
+    section.appendChild(actions);
+
     content.appendChild(section);
 }
 
-function loadOnScreen(){
-    if(students == [] || students.length <= 0){
-        content.innerHTML = "";
-        const studentListError = document.createElement("p");
-        studentListError.className = "lead fst-italic";
-        studentListError.innerText = "Nu există elevi înregistrați";
-        content.appendChild(studentListError);
+// INCARCARE PE PAGINA
+
+function loadOnScreen() {
+    content.innerHTML = "";
+
+    document.getElementById("studentCount").innerText = students.length;
+
+    if (students.length === 0) {
+        const message = document.createElement("p");
+
+        message.className = "empty-message";
+        message.innerHTML = '<i class="bi bi-people"></i>Nu există studenți înregistrați';
+
+        content.appendChild(message);
     } else {
-        content.innerHTML = "";
-        students.forEach(e => {
-            addStudentOnPage(e);
-        }); 
+        students.forEach(e => addStudentOnPage(e));
     }
 }
 
+// VALIDARE ERORI
+
 const capitalize = (e) => {
     return e.charAt(0).toUpperCase() + e.slice(1);
-}
+};
 
-const formatFieldName = (e) => capitalize(e.replace("Edit", ""));
+const formatFieldName = (e) => {
+    return capitalize(e.replace("Edit", ""));
+};
 
-function ErrorOnPage(e){
+function ErrorOnPage(e) {
     const div = document.getElementById(e + "Div");
-    div.classList.add("p-0", "border-start", "border-danger", "border-4", "on");
+
+    div.classList.add("border-start", "border-danger", "border-4", "ps-2");
 
     const input = div.getElementsByTagName("input")[0];
-    input.classList.add("rounded-0");
+    input.classList.add("is-invalid");
 
     const p = div.getElementsByTagName("p")[0];
-    p.classList.add("text-sm", "text-danger", "m-0", "p-1", "alert", "alert-danger", "rounded-0");
+    p.classList.add("text-danger");
 }
 
-function EmptyError(e){
+function EmptyError(e) {
     ErrorOnPage(e);
+
     const p = document.getElementById(e + "Div").getElementsByTagName("p")[0];
-    p.innerHTML = '<i class="bi bi-exclamation-triangle"></i>  ' + formatFieldName(e) + " field is empty";
+
+    p.innerHTML = '<i class="bi bi-exclamation-triangle"></i> ' +
+        formatFieldName(e) + " este obligatoriu";
 }
 
-function InvalidEmailError(e){
+function InvalidEmailError(e) {
     ErrorOnPage(e);
+
     const p = document.getElementById(e + "Div").getElementsByTagName("p")[0];
-    p.innerHTML = '<i class="bi bi-exclamation-triangle"></i>  ' + formatFieldName(e) + " is invalid";
+
+    p.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Email invalid";
 }
 
-function InvalidAgeError(e){
+function InvalidAgeError(e) {
     ErrorOnPage(e);
+
     const p = document.getElementById(e + "Div").getElementsByTagName("p")[0];
-    p.innerHTML = '<i class="bi bi-exclamation-triangle"></i>  ' + formatFieldName(e) + " must be 15 or older";
+
+    p.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Vârsta trebuie să fie între 15 și 99";
 }
 
 function ClearError(e) {
     const div = document.getElementById(e + "Div");
-    div.classList.remove("p-0", "border-start", "border-danger", "border-4", "on");
+
+    div.classList.remove("border-start", "border-danger", "border-4", "ps-2");
 
     const input = div.getElementsByTagName("input")[0];
-    input.classList.remove("rounded-0");
+    input.classList.remove("is-invalid");
 
     const p = div.getElementsByTagName("p")[0];
-    p.classList.remove("text-sm", "text-danger", "m-0", "p-1", "alert", "alert-danger", "rounded-0");
+
+    p.classList.remove("text-danger");
     p.innerHTML = "";
 }
+
+// AFISARE INITIALA
 
 loadOnScreen();
